@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>中文圖書分類法 0–9 分類號配對小練習</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Haven style tokens */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-hover: #2f4859;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+      --error-container: #f9ecea;
+      --on-error-container: #7c2a21;
+
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      --font-headline: 'Noto Sans TC', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans TC', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Noto Sans TC', 'Outfit', sans-serif;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* 3. Shared tokens */
+      --positive: #3f6245;
+      --positive-container: #e3ebe2;
+      --on-positive-container: #26422b;
+      --warning: #8f6224;
+      --warning-container: #f6efe2;
+      --on-warning-container: #664415;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 920px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography helpers */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      letter-spacing: 0;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .headline strong {
+      font-weight: 600;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    /* Views */
+    .view-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: viewFadeIn var(--dur-short) var(--ease-out);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Top Header */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) 0.75rem;
+      border-radius: var(--rounded-full);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      box-shadow: var(--elevation);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border-color: transparent;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Home View */
+    .intro-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+      max-width: 65ch;
+    }
+
+    .intro-desc {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+
+    .intro-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .saved-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      width: 100%;
+    }
+
+    .saved-stats-text {
+      font-weight: 500;
+    }
+
+    .btn-inline-reset {
+      background: transparent;
+      border: 1px solid var(--outline);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.625rem;
+      min-height: 32px;
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-inline-reset:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn-inline-reset:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Collapsible Reference Table */
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 52px;
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .accordion-trigger:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .accordion-trigger[aria-expanded="true"] {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .accordion-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: none;
+      border-bottom-left-radius: var(--rounded-lg);
+      border-bottom-right-radius: var(--rounded-lg);
+      padding: 0 var(--space-lg) var(--space-md);
+    }
+
+    .ref-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--body-size);
+    }
+
+    .ref-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      white-space: nowrap;
+    }
+
+    .ref-table td {
+      padding: 0.75rem var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    .ref-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ref-table tbody tr:hover {
+      background-color: var(--background);
+    }
+
+    .ref-code {
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .ref-name {
+      font-weight: 500;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .ref-desc {
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Quiz View */
+    .quiz-topbar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-progress-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .progress-count {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Book Card */
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .book-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .book-prompt {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Options Grid: 000-900 */
+    .options-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .keyboard-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      min-height: 84px;
+      padding: 0.75rem 0.875rem;
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .option-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .option-btn:active:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: var(--space-xs);
+    }
+
+    .option-code {
+      font-family: var(--font-label);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .option-name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+
+    .option-status-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    /* Answered states for option buttons (use box-shadow/outline instead of changing border-width) */
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+      color: var(--on-positive-container);
+    }
+
+    .option-btn.is-correct .option-code,
+    .option-btn.is-correct .option-name {
+      color: var(--on-positive-container);
+    }
+
+    .option-btn.is-correct .option-status-icon--check {
+      display: inline-block;
+      color: var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+      color: var(--on-error-container);
+    }
+
+    .option-btn.is-wrong .option-code,
+    .option-btn.is-wrong .option-name {
+      color: var(--on-error-container);
+    }
+
+    .option-btn.is-wrong .option-status-icon--cross {
+      display: inline-block;
+      color: var(--error);
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.55;
+    }
+
+    /* Feedback Panel */
+    .feedback-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: viewFadeIn var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-panel.feedback--correct {
+      border-color: var(--positive);
+    }
+
+    .feedback-panel.feedback--wrong {
+      border-color: var(--error);
+    }
+
+    .feedback-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .feedback-verdict {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+    }
+
+    .feedback-verdict--correct {
+      color: var(--positive);
+    }
+
+    .feedback-verdict--wrong {
+      color: var(--error);
+    }
+
+    .feedback-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tag-answer {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .tag-challenge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--warning-container);
+      color: var(--on-warning-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .feedback-explanation {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.65;
+      max-width: 65ch;
+    }
+
+    .feedback-actions {
+      display: flex;
+      justify-content: flex-start;
+      padding-top: var(--space-xs);
+    }
+
+    /* Result View */
+    .result-hero {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .review-section {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .review-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .review-title {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .review-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge-wrong {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .badge-correct {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .review-explanation {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .empty-review {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .site-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 780px) {
+      .options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .option-btn {
+        min-height: 74px;
+      }
+      .keyboard-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .accordion-trigger {
+        padding: var(--space-md);
+      }
+      .accordion-panel {
+        padding: 0 var(--space-md) var(--space-md);
+      }
+      .ref-name {
+        white-space: normal;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <header class="site-header">
+      <div class="header-meta-row">
+        <span class="label">圖書編目基礎練習工具</span>
+        <span class="source-tag">《中文圖書分類法》（2007年版）</span>
+      </div>
+      <h1 class="headline">中文圖書分類法 <strong>0–9 分類號配對小練習</strong></h1>
+    </header>
+
+    <!-- View 1: Home -->
+    <section id="view-home" class="view-section" aria-labelledby="home-intro-heading">
+      <div class="intro-block">
+        <h2 id="home-intro-heading" class="section-heading">依書名判讀十大類號</h2>
+        <p class="intro-desc">
+          每次練習系統將隨機抽取 10 本書名（包含各學科常見書目與易混淆的跨領域書名）。請根據《中文圖書分類法》（2007年版）類表，點選對應的 000–900 十大類號，作答後即可檢視歸類解析與錯題回顧。
+        </p>
+
+        <div id="saved-stats-bar" class="saved-stats-bar is-hidden" aria-live="polite">
+          <span id="saved-stats-text" class="saved-stats-text"></span>
+          <button type="button" id="btn-clear-stats" class="btn-inline-reset" onclick="handleClearStats(this)">
+            清除紀錄
+          </button>
+        </div>
+
+        <div class="intro-actions">
+          <button type="button" id="btn-start" class="btn btn-primary" onclick="startQuiz()">
+            開始練習
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="btn-toggle-ref" class="accordion-trigger" aria-expanded="false" aria-controls="ref-panel" onclick="toggleReferenceTable()">
+          <span>十大類速查表（000 總類 – 900 藝術類）</span>
+          <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+        <div id="ref-panel" class="accordion-panel is-hidden">
+          <div class="ref-table-wrap">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th scope="col">類號</th>
+                  <th scope="col">類目名稱</th>
+                  <th scope="col">常見收錄主題與備註</th>
+                </tr>
+              </thead>
+              <tbody id="ref-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Quiz -->
+    <section id="view-quiz" class="view-section is-hidden" aria-live="polite">
+      <div class="quiz-topbar">
+        <div class="quiz-status-row">
+          <div class="quiz-progress-group">
+            <span id="quiz-progress-text" class="progress-count tabular-nums">1 / 10</span>
+            <span id="quiz-score-pill" class="score-pill tabular-nums">已答對 0 題</span>
+          </div>
+          <button type="button" id="btn-quit-quiz" class="btn btn-ghost" onclick="handleQuitQuiz(this)">
+            返回首頁
+          </button>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="quiz-progress-bar">
+          <div id="quiz-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <article class="panel book-card">
+        <span class="label">待分類書名</span>
+        <h2 id="question-title" class="book-title"></h2>
+        <p class="book-prompt">請選擇此書在《中文圖書分類法》中最合適的十大類號：</p>
+      </article>
+
+      <div class="options-header">
+        <span class="label">十大類選項</span>
+        <span class="keyboard-hint">提示：可使用鍵盤數字鍵 0–9 作答</span>
+      </div>
+
+      <div id="options-grid" class="options-grid" role="group" aria-label="十大類分類號選項"></div>
+
+      <div id="feedback-panel" class="panel feedback-panel is-hidden" aria-live="assertive">
+        <div class="feedback-header">
+          <div id="feedback-verdict" class="feedback-verdict"></div>
+          <div class="feedback-tags">
+            <span id="feedback-correct-tag" class="tag-answer"></span>
+            <span id="feedback-challenge-tag" class="tag-challenge is-hidden">跨類辨析</span>
+          </div>
+        </div>
+        <p id="feedback-explanation" class="feedback-explanation"></p>
+        <div class="feedback-actions">
+          <button type="button" id="btn-next" class="btn btn-primary" onclick="nextQuestion()">
+            下一題
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Result -->
+    <section id="view-result" class="view-section is-hidden" aria-labelledby="result-heading">
+      <div class="result-hero">
+        <span class="label">本次練習結算</span>
+        <h2 id="result-heading" class="section-heading">練習完成</h2>
+        <p id="result-summary-caption" class="caption-sage"></p>
+      </div>
+
+      <div class="card-grid">
+        <div class="panel metric-panel">
+          <span class="label">答對題數</span>
+          <div id="metric-correct" class="metric-value">0 / 10</div>
+          <span class="caption-sage">每回隨機測驗 10 題</span>
+        </div>
+        <div class="panel metric-panel">
+          <span class="label">總分</span>
+          <div id="metric-score" class="metric-value">0 分</div>
+          <span class="caption-sage">每題 10 分，滿分 100 分</span>
+        </div>
+        <div class="panel metric-panel">
+          <span class="label">正確率</span>
+          <div id="metric-accuracy" class="metric-value">0%</div>
+          <span id="metric-accuracy-note" class="caption-sage"></span>
+        </div>
+      </div>
+
+      <div class="review-section">
+        <h3 class="section-heading">錯題回顧</h3>
+        <div id="review-list" class="review-list"></div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" id="btn-replay" class="btn btn-primary" onclick="startQuiz()">
+          再玩一次
+        </button>
+        <button type="button" id="btn-back-home" class="btn btn-secondary" onclick="goHome()">
+          回到首頁
+        </button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>分類架構依據國家圖書館《中文圖書分類法》（2007年版）類表編製</span>
+      <span>支援單頁離線與靜態網頁部署</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CATEGORIES = [
+      {
+        code: `000`,
+        digit: `0`,
+        name: `總類`,
+        notes: `特藏、目錄學、圖書館學與資訊科學、國學、百科全書、期刊報紙、普通叢書、經部`
+      },
+      {
+        code: `100`,
+        digit: `1`,
+        name: `哲學類`,
+        notes: `哲學總論、中國與東方哲學、西方哲學、論理學（邏輯）、形上學、心理學（170）、美學、倫理學`
+      },
+      {
+        code: `200`,
+        digit: `2`,
+        name: `宗教類`,
+        notes: `比較宗教學、佛教、道教、基督宗教、伊斯蘭教、神話（280）、術數與民間信仰`
+      },
+      {
+        code: `300`,
+        digit: `3`,
+        name: `科學類`,
+        notes: `自然科學總論、數學、計算機科學／電腦科學（312.9）、天文、物理、化學、地球科學、生物、動物與植物學`
+      },
+      {
+        code: `400`,
+        digit: `4`,
+        name: `應用科學類`,
+        notes: `醫藥衛生、家政烹飪、農林漁牧、土木與建築工程（441）、製造業、商業、企業管理與會計（490）`
+      },
+      {
+        code: `500`,
+        digit: `5`,
+        name: `社會科學類`,
+        notes: `統計、教育、禮俗與民俗學（538）、社會學、經濟學與財政金融（550–560）、政治、法律、軍事`
+      },
+      {
+        code: `600`,
+        digit: `6`,
+        name: `史地類：中國史地`,
+        notes: `中國通史、斷代史、文化史、外交史、史料、中國地理、方志、中國傳記（680）、中國考古`
+      },
+      {
+        code: `700`,
+        digit: `7`,
+        name: `史地類：世界史地`,
+        notes: `世界通史與地理、海洋史地、亞洲與歐美各國史地、世界及外國人傳記（780）、世界考古`
+      },
+      {
+        code: `800`,
+        digit: `8`,
+        name: `語言文學類`,
+        notes: `語言文字學（漢語、外語文法辭典）、文學總論、中國與東方文學、西洋文學、新聞學（890）`
+      },
+      {
+        code: `900`,
+        digit: `9`,
+        name: `藝術類`,
+        notes: `藝術總論、音樂、建築藝術與景觀美學（920）、雕塑、書法繪畫、攝影藝術、設計美學、戲劇電影、遊藝運動`
+      }
+    ];
+
+    const QUESTION_BANK = [
+      // 000 總類 (3 common)
+      {
+        id: `q01`,
+        title: `《中華民國圖書館年鑑》`,
+        code: `000`,
+        categoryName: `總類`,
+        isChallenge: false,
+        explanation: `圖書館事業統計、機構發展與圖書館學研究屬於 020 圖書館學及資訊科學，歸入 000 總類。`
+      },
+      {
+        id: `q02`,
+        title: `《圖解世界大百科全書》`,
+        code: `000`,
+        categoryName: `總類`,
+        isChallenge: false,
+        explanation: `涵蓋各學科綜合知識的百科全書與類書（040），在《中文圖書分類法》中歸入 000 總類。`
+      },
+      {
+        id: `q03`,
+        title: `《中文圖書分類編目實務指南》`,
+        code: `000`,
+        categoryName: `總類`,
+        isChallenge: false,
+        explanation: `圖書分類、編目規範與目錄學屬於圖書館核心技術（023），故歸入 000 總類。`
+      },
+
+      // 100 哲學類 (3 common)
+      {
+        id: `q04`,
+        title: `《西方哲學史：從蘇格拉底到沙特》`,
+        code: `100`,
+        categoryName: `哲學類`,
+        isChallenge: false,
+        explanation: `探討西洋各時期哲學流派與思想家學說屬於 140 西方哲學，歸入 100 哲學類。`
+      },
+      {
+        id: `q05`,
+        title: `《先秦儒家與道家思想研究》`,
+        code: `100`,
+        categoryName: `哲學類`,
+        isChallenge: false,
+        explanation: `先秦諸子與中國哲學思想史研究屬於 121 先秦哲學，歸入 100 哲學類。`
+      },
+      {
+        id: `q06`,
+        title: `《基礎邏輯與思辨方法》`,
+        code: `100`,
+        categoryName: `哲學類`,
+        isChallenge: false,
+        explanation: `研究推理原則與論證結構的邏輯學（論理學 150），在分類法中歸入 100 哲學類。`
+      },
+
+      // 200 宗教類 (3 common)
+      {
+        id: `q07`,
+        title: `《金剛經與禪宗公案導讀》`,
+        code: `200`,
+        categoryName: `宗教類`,
+        isChallenge: false,
+        explanation: `佛學經典註釋與佛教宗派研究屬於 220 佛教類目，歸入 200 宗教類。`
+      },
+      {
+        id: `q08`,
+        title: `《世界五大宗教信仰與儀軌》`,
+        code: `200`,
+        categoryName: `宗教類`,
+        isChallenge: false,
+        explanation: `綜論各大宗教教義與禮儀差異屬於 210 比較宗教學，歸入 200 宗教類。`
+      },
+      {
+        id: `q09`,
+        title: `《基督教會歷史與神學發展》`,
+        code: `200`,
+        categoryName: `宗教類`,
+        isChallenge: false,
+        explanation: `基督宗教教會史、神學與聖經研究屬於 240 基督宗教類目，歸入 200 宗教類。`
+      },
+
+      // 300 科學類 (3 common)
+      {
+        id: `q10`,
+        title: `《普通物理學：力學與電磁學》`,
+        code: `300`,
+        categoryName: `科學類`,
+        isChallenge: false,
+        explanation: `基礎物理理論與自然現象定律屬於 330 物理學，歸入 300 科學類。`
+      },
+      {
+        id: `q11`,
+        title: `《有機化學原理與實驗》`,
+        code: `300`,
+        categoryName: `科學類`,
+        isChallenge: false,
+        explanation: `探討物質組成與化學反應的化學學科（340）屬於基礎自然科學，歸入 300 科學類。`
+      },
+      {
+        id: `q12`,
+        title: `《臺灣特有種鳥類生態圖鑑》`,
+        code: `300`,
+        categoryName: `科學類`,
+        isChallenge: false,
+        explanation: `野生動物分類、棲地與生態觀察屬於 380 動物學（388 鳥類），歸入 300 科學類。`
+      },
+
+      // 400 應用科學類 (3 common)
+      {
+        id: `q13`,
+        title: `《內科學與臨床診斷手冊》`,
+        code: `400`,
+        categoryName: `應用科學類`,
+        isChallenge: false,
+        explanation: `臨床醫學、疾病診治與醫療衛生（410–415）屬於實用技術範疇，歸入 400 應用科學類。`
+      },
+      {
+        id: `q14`,
+        title: `《有機蔬菜家庭栽培與病蟲害防治》`,
+        code: `400`,
+        categoryName: `應用科學類`,
+        isChallenge: false,
+        explanation: `作物栽培、園藝與農業病蟲害管理屬於 430 農業類目，歸入 400 應用科學類。`
+      },
+      {
+        id: `q15`,
+        title: `《家常烘焙與西點製作大全》`,
+        code: `400`,
+        categoryName: `應用科學類`,
+        isChallenge: false,
+        explanation: `飲食烹調與烘焙實作屬於 420 家政類（427 烹飪），在分類法中歸入 400 應用科學類。`
+      },
+
+      // 500 社會科學類 (3 common)
+      {
+        id: `q16`,
+        title: `《總體經濟學：貨幣、通膨與政策》`,
+        code: `500`,
+        categoryName: `社會科學類`,
+        isChallenge: false,
+        explanation: `經濟理論、貨幣銀行與總體經濟政策分析屬於 550 經濟學，歸入 500 社會科學類。`
+      },
+      {
+        id: `q17`,
+        title: `《中華民國憲法與行政法要義》`,
+        code: `500`,
+        categoryName: `社會科學類`,
+        isChallenge: false,
+        explanation: `憲法原理與公法規範研究屬於 580 法律類目，歸入 500 社會科學類。`
+      },
+      {
+        id: `q18`,
+        title: `《教育社會學與課程改革趨勢》`,
+        code: `500`,
+        categoryName: `社會科學類`,
+        isChallenge: false,
+        explanation: `教育制度、教學方法與教育社會研究屬於 520 教育學，歸入 500 社會科學類。`
+      },
+
+      // 600 史地類：中國史地 (3 common)
+      {
+        id: `q19`,
+        title: `《唐宋變革時期的政治與社會史》`,
+        code: `600`,
+        categoryName: `史地類：中國史地`,
+        isChallenge: false,
+        explanation: `研究中國唐代至宋代歷史演變屬於 620 中國斷代史，歸入 600 史地類：中國史地。`
+      },
+      {
+        id: `q20`,
+        title: `《中國長江流域地理與人文風貌》`,
+        code: `600`,
+        categoryName: `史地類：中國史地`,
+        isChallenge: false,
+        explanation: `介紹中國自然地形與區域地理特徵屬於 660–670 中國地理志，歸入 600 史地類：中國史地。`
+      },
+      {
+        id: `q21`,
+        title: `《史記選讀：秦漢之際的風雲人物》`,
+        code: `600`,
+        categoryName: `史地類：中國史地`,
+        isChallenge: false,
+        explanation: `中國正史研究與秦漢斷代史論述（622）歸入 600 史地類：中國史地。`
+      },
+
+      // 700 史地類：世界史地 (3 common)
+      {
+        id: `q22`,
+        title: `《大航海時代與世界近代史》`,
+        code: `700`,
+        categoryName: `史地類：世界史地`,
+        isChallenge: false,
+        explanation: `跨洲全球互動與世界近代史研究屬於 711 世界通史，歸入 700 史地類：世界史地。`
+      },
+      {
+        id: `q23`,
+        title: `《日本京都古都漫步與文化地理》`,
+        code: `700`,
+        categoryName: `史地類：世界史地`,
+        isChallenge: false,
+        explanation: `日本區域地理與旅遊史地介紹屬於 731 日本史地，歸入 700 史地類：世界史地。`
+      },
+      {
+        id: `q24`,
+        title: `《歐洲文藝復興至啟蒙運動史》`,
+        code: `700`,
+        categoryName: `史地類：世界史地`,
+        isChallenge: false,
+        explanation: `歐洲各時期歷史進程屬於 740 歐洲史地類目，歸入 700 史地類：世界史地。`
+      },
+
+      // 800 語言文學類 (3 common)
+      {
+        id: `q25`,
+        title: `《現代漢語語法與修辭學》`,
+        code: `800`,
+        categoryName: `語言文學類`,
+        isChallenge: false,
+        explanation: `語言結構、文法規範與修辭學研究屬於 802 中國語言文字學，歸入 800 語言文學類。`
+      },
+      {
+        id: `q26`,
+        title: `《唐詩三百首賞析》`,
+        code: `800`,
+        categoryName: `語言文學類`,
+        isChallenge: false,
+        explanation: `中國古典詩歌總集與文學評析（831）屬於文學核心類目，歸入 800 語言文學類。`
+      },
+      {
+        id: `q27`,
+        title: `《百年孤寂》`,
+        code: `800`,
+        categoryName: `語言文學類`,
+        isChallenge: false,
+        explanation: `外國長篇小說創作與翻譯文學作品（870 西洋及拉美文學）歸入 800 語言文學類。`
+      },
+
+      // 900 藝術類 (3 common)
+      {
+        id: `q28`,
+        title: `《西洋古典音樂史與交響曲欣賞》`,
+        code: `900`,
+        categoryName: `藝術類`,
+        isChallenge: false,
+        explanation: `音樂發展史、作曲家與樂曲鑑賞屬於 910 音樂類目，歸入 900 藝術類。`
+      },
+      {
+        id: `q29`,
+        title: `《水彩風景寫生與色彩構成》`,
+        code: `900`,
+        categoryName: `藝術類`,
+        isChallenge: false,
+        explanation: `繪畫技法與美術創作教學（948 西畫技法）歸入 900 藝術類。`
+      },
+      {
+        id: `q30`,
+        title: `《世界電影美學與導演風格論》`,
+        code: `900`,
+        categoryName: `藝術類`,
+        isChallenge: false,
+        explanation: `電影藝術理論、導演手法與影視評論屬於 987 電影類目，歸入 900 藝術類。`
+      },
+
+      // 5 題跨類或容易混淆的挑戰性書名
+      {
+        id: `q31`,
+        title: `《認知心理學：記憶、思考與決策機制》`,
+        code: `100`,
+        categoryName: `哲學類`,
+        isChallenge: true,
+        explanation: `心理學（170）在《中文圖書分類法》中傳統上歸屬於 100 哲學類，而非 300 科學類、400 醫學類或 500 社會科學類。`
+      },
+      {
+        id: `q32`,
+        title: `《演算法與資料結構：程式設計核心思維》`,
+        code: `300`,
+        categoryName: `科學類`,
+        isChallenge: true,
+        explanation: `《中文圖書分類法》（2007年版）將計算機科學／電腦科學（312.9）置於 300 科學類的數學門下，與杜威十進分類法置於 000 總類不同。`
+      },
+      {
+        id: `q33`,
+        title: `《現代企業管理學：策略規劃與組織領導》`,
+        code: `400`,
+        categoryName: `應用科學類`,
+        isChallenge: true,
+        explanation: `經濟學屬於 500 社會科學類，但商業與企業管理、行銷及會計（490–494）在分類法中歸於 400 應用科學類。`
+      },
+      {
+        id: `q34`,
+        title: `《鋼筋混凝土結構設計與建築施工實務》`,
+        code: `400`,
+        categoryName: `應用科學類`,
+        isChallenge: true,
+        explanation: `建築偏重藝術史與空間美學時歸 900 藝術類（920），但著重結構力學與土木營造技術的建築工程（441）則歸於 400 應用科學類。`
+      },
+      {
+        id: `q35`,
+        title: `《居禮夫人傳：放射性研究的先驅生涯》`,
+        code: `700`,
+        categoryName: `史地類：世界史地`,
+        isChallenge: true,
+        explanation: `雖以物理化學家為主角，但個人生平傳記依體例歸入史地類傳記（外國人傳記屬 780 世界傳記），而非 300 科學類。`
+      }
+    ];
+
+    const QUIZ_LENGTH = 10;
+
+    let appState = {
+      view: `home`,
+      questions: [],
+      currentIndex: 0,
+      answers: [],
+      isAnswered: false,
+      stats: {
+        roundsCompleted: 0,
+        bestAccuracy: 0,
+        lastAccuracy: null
+      }
+    };
+
+    function shuffleArray(list) {
+      const copy = list.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function showView(viewName) {
+      appState.view = viewName;
+      const views = [`home`, `quiz`, `result`];
+      for (let i = 0; i < views.length; i++) {
+        const el = document.getElementById(`view-` + views[i]);
+        if (el) {
+          if (views[i] === viewName) {
+            el.classList.remove(`is-hidden`);
+          } else {
+            el.classList.add(`is-hidden`);
+          }
+        }
+      }
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function renderReferenceTable() {
+      const tbody = document.getElementById(`ref-table-body`);
+      if (!tbody) return;
+      let html = ``;
+      for (let i = 0; i < CATEGORIES.length; i++) {
+        const cat = CATEGORIES[i];
+        html += `<tr>
+          <td class="ref-code tabular-nums">${cat.code}</td>
+          <td class="ref-name">${cat.name}</td>
+          <td class="ref-desc">${cat.notes}</td>
+        </tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function toggleReferenceTable() {
+      const btn = document.getElementById(`btn-toggle-ref`);
+      const panel = document.getElementById(`ref-panel`);
+      if (!btn || !panel) return;
+      const isExpanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, isExpanded ? `false` : `true`);
+      if (isExpanded) {
+        panel.classList.add(`is-hidden`);
+      } else {
+        panel.classList.remove(`is-hidden`);
+      }
+    }
+
+    function renderSavedStats() {
+      const bar = document.getElementById(`saved-stats-bar`);
+      const text = document.getElementById(`saved-stats-text`);
+      const clearBtn = document.getElementById(`btn-clear-stats`);
+      if (!bar || !text || !clearBtn) return;
+
+      if (appState.stats.roundsCompleted > 0) {
+        text.textContent = `已完成 ${appState.stats.roundsCompleted} 回練習・最高正確率 ${appState.stats.bestAccuracy}%`;
+        clearBtn.dataset.armed = `false`;
+        clearBtn.textContent = `清除紀錄`;
+        bar.classList.remove(`is-hidden`);
+      } else {
+        bar.classList.add(`is-hidden`);
+      }
+    }
+
+    async function persistStats() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            stats: appState.stats
+          });
+        } catch (err) {
+          // Ignore persistence failure outside sandbox
+        }
+      }
+    }
+
+    async function handleClearStats(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清除`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清除紀錄`;
+      appState.stats = {
+        roundsCompleted: 0,
+        bestAccuracy: 0,
+        lastAccuracy: null
+      };
+      renderSavedStats();
+      await persistStats();
+    }
+
+    function startQuiz() {
+      appState.questions = shuffleArray(QUESTION_BANK).slice(0, QUIZ_LENGTH);
+      appState.currentIndex = 0;
+      appState.answers = [];
+      appState.isAnswered = false;
+
+      const quitBtn = document.getElementById(`btn-quit-quiz`);
+      if (quitBtn) {
+        quitBtn.dataset.armed = `false`;
+        quitBtn.textContent = `返回首頁`;
+      }
+
+      showView(`quiz`);
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const q = appState.questions[appState.currentIndex];
+      if (!q) return;
+
+      appState.isAnswered = false;
+
+      const correctCount = appState.answers.filter(function(a) { return a.isCorrect; }).length;
+      const progressText = document.getElementById(`quiz-progress-text`);
+      const scorePill = document.getElementById(`quiz-score-pill`);
+      const progressBar = document.getElementById(`quiz-progress-bar`);
+      const progressFill = document.getElementById(`quiz-progress-fill`);
+      const titleEl = document.getElementById(`question-title`);
+      const feedbackPanel = document.getElementById(`feedback-panel`);
+      const optionsGrid = document.getElementById(`options-grid`);
+
+      const currentStep = appState.currentIndex + 1;
+      if (progressText) progressText.textContent = `${currentStep} / ${QUIZ_LENGTH}`;
+      if (scorePill) scorePill.textContent = `已答對 ${correctCount} 題`;
+      if (progressBar) progressBar.setAttribute(`aria-valuenow`, String(currentStep));
+      if (progressFill) progressFill.style.width = `${(currentStep / QUIZ_LENGTH) * 100}%`;
+      if (titleEl) titleEl.textContent = q.title;
+
+      if (feedbackPanel) {
+        feedbackPanel.classList.add(`is-hidden`);
+        feedbackPanel.classList.remove(`feedback--correct`, `feedback--wrong`);
+      }
+
+      if (optionsGrid) {
+        let html = ``;
+        for (let i = 0; i < CATEGORIES.length; i++) {
+          const cat = CATEGORIES[i];
+          html += `<button type="button" class="option-btn" data-code="${cat.code}" onclick="selectOption('${cat.code}')">
+            <div class="option-top">
+              <span class="option-code">${cat.code}</span>
+              <svg class="option-status-icon option-status-icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <svg class="option-status-icon option-status-icon--cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </div>
+            <span class="option-name">${cat.name}</span>
+          </button>`;
+        }
+        optionsGrid.innerHTML = html;
+      }
+    }
+
+    function selectOption(chosenCode) {
+      if (appState.isAnswered) return;
+      const q = appState.questions[appState.currentIndex];
+      if (!q) return;
+
+      appState.isAnswered = true;
+      const isCorrect = chosenCode === q.code;
+      const chosenCat = CATEGORIES.find(function(c) { return c.code === chosenCode; });
+
+      appState.answers.push({
+        question: q,
+        chosenCode: chosenCode,
+        chosenName: chosenCat ? chosenCat.name : ``,
+        isCorrect: isCorrect
+      });
+
+      const optionsGrid = document.getElementById(`options-grid`);
+      if (optionsGrid) {
+        const buttons = optionsGrid.querySelectorAll(`.option-btn`);
+        for (let i = 0; i < buttons.length; i++) {
+          const btn = buttons[i];
+          const btnCode = btn.getAttribute(`data-code`);
+          btn.disabled = true;
+          btn.setAttribute(`aria-disabled`, `true`);
+
+          if (btnCode === q.code) {
+            btn.classList.add(`is-correct`);
+          } else if (btnCode === chosenCode && !isCorrect) {
+            btn.classList.add(`is-wrong`);
+          } else {
+            btn.classList.add(`is-dimmed`);
+          }
+        }
+      }
+
+      const correctCount = appState.answers.filter(function(a) { return a.isCorrect; }).length;
+      const scorePill = document.getElementById(`quiz-score-pill`);
+      if (scorePill) scorePill.textContent = `已答對 ${correctCount} 題`;
+
+      const feedbackPanel = document.getElementById(`feedback-panel`);
+      const verdictEl = document.getElementById(`feedback-verdict`);
+      const correctTag = document.getElementById(`feedback-correct-tag`);
+      const challengeTag = document.getElementById(`feedback-challenge-tag`);
+      const explanationEl = document.getElementById(`feedback-explanation`);
+      const nextBtn = document.getElementById(`btn-next`);
+
+      if (verdictEl) {
+        verdictEl.className = `feedback-verdict ` + (isCorrect ? `feedback-verdict--correct` : `feedback-verdict--wrong`);
+        verdictEl.textContent = isCorrect ? `答對了` : `答錯了`;
+      }
+
+      if (correctTag) {
+        correctTag.textContent = `正確類號：${q.code} ${q.categoryName}`;
+      }
+
+      if (challengeTag) {
+        if (q.isChallenge) {
+          challengeTag.classList.remove(`is-hidden`);
+        } else {
+          challengeTag.classList.add(`is-hidden`);
+        }
+      }
+
+      if (explanationEl) {
+        explanationEl.textContent = q.explanation;
+      }
+
+      if (nextBtn) {
+        nextBtn.textContent = appState.currentIndex === QUIZ_LENGTH - 1 ? `查看練習結果` : `下一題`;
+      }
+
+      if (feedbackPanel) {
+        feedbackPanel.classList.remove(`is-hidden`, `feedback--correct`, `feedback--wrong`);
+        feedbackPanel.classList.add(isCorrect ? `feedback--correct` : `feedback--wrong`);
+      }
+    }
+
+    async function nextQuestion() {
+      if (!appState.isAnswered) return;
+      if (appState.currentIndex < QUIZ_LENGTH - 1) {
+        appState.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        await finishQuiz();
+      }
+    }
+
+    async function finishQuiz() {
+      const correctCount = appState.answers.filter(function(a) { return a.isCorrect; }).length;
+      const totalScore = correctCount * 10;
+      const accuracy = Math.round((correctCount / QUIZ_LENGTH) * 100);
+
+      appState.stats.roundsCompleted += 1;
+      appState.stats.lastAccuracy = accuracy;
+      if (accuracy > appState.stats.bestAccuracy) {
+        appState.stats.bestAccuracy = accuracy;
+      }
+      await persistStats();
+
+      const metricCorrect = document.getElementById(`metric-correct`);
+      const metricScore = document.getElementById(`metric-score`);
+      const metricAccuracy = document.getElementById(`metric-accuracy`);
+      const metricAccuracyNote = document.getElementById(`metric-accuracy-note`);
+      const summaryCaption = document.getElementById(`result-summary-caption`);
+      const reviewList = document.getElementById(`review-list`);
+
+      if (metricCorrect) metricCorrect.textContent = `${correctCount} / ${QUIZ_LENGTH}`;
+      if (metricScore) metricScore.textContent = `${totalScore} 分`;
+      if (metricAccuracy) metricAccuracy.textContent = `${accuracy}%`;
+
+      let feedbackMsg = ``;
+      let accuracyNote = ``;
+      if (accuracy === 100) {
+        feedbackMsg = `全部答對，分類直覺與跨類辨析掌握得非常精準。`;
+        accuracyNote = `滿分通過`;
+      } else if (accuracy >= 80) {
+        feedbackMsg = `表現優異，已掌握多數類目的核心歸屬原則。`;
+        accuracyNote = `熟練程度高`;
+      } else if (accuracy >= 60) {
+        feedbackMsg = `已具備基礎分類概念，可留意錯題中的跨領域歸類細節。`;
+        accuracyNote = `持續精進中`;
+      } else {
+        feedbackMsg = `建議先回首頁檢視「十大類速查表」，熟悉特殊學科的類號位置後再挑戰一次。`;
+        accuracyNote = `建議搭配速查表複習`;
+      }
+
+      if (summaryCaption) summaryCaption.textContent = feedbackMsg;
+      if (metricAccuracyNote) metricAccuracyNote.textContent = accuracyNote;
+
+      const wrongAnswers = appState.answers.filter(function(a) { return !a.isCorrect; });
+      if (reviewList) {
+        if (wrongAnswers.length === 0) {
+          reviewList.innerHTML = `<div class="panel empty-review">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+            <span>本次練習全數答對，沒有錯題紀錄。</span>
+          </div>`;
+        } else {
+          let html = ``;
+          for (let i = 0; i < wrongAnswers.length; i++) {
+            const item = wrongAnswers[i];
+            const q = item.question;
+            const challengeBadge = q.isChallenge ? `<span class="tag-challenge">跨類辨析</span>` : ``;
+            html += `<article class="panel review-card">
+              <div class="review-card-top">
+                <h4 class="review-title">${q.title}</h4>
+                ${challengeBadge}
+              </div>
+              <div class="review-badges">
+                <span class="badge-wrong">你的作答：${item.chosenCode} ${item.chosenName}</span>
+                <span class="badge-correct">正確分類：${q.code} ${q.categoryName}</span>
+              </div>
+              <p class="review-explanation">${q.explanation}</p>
+            </article>`;
+          }
+          reviewList.innerHTML = html;
+        }
+      }
+
+      showView(`result`);
+    }
+
+    function handleQuitQuiz(btn) {
+      if (!btn) return;
+      if (appState.answers.length > 0 && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次放棄本次練習`;
+        return;
+      }
+      goHome();
+    }
+
+    function goHome() {
+      renderSavedStats();
+      showView(`home`);
+    }
+
+    function handleKeydown(e) {
+      if (appState.view !== `quiz`) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (!appState.isAnswered && e.key >= `0` && e.key <= `9`) {
+        const matched = CATEGORIES.find(function(c) { return c.digit === e.key; });
+        if (matched) {
+          e.preventDefault();
+          selectOption(matched.code);
+        }
+        return;
+      }
+
+      if (appState.isAnswered && e.key === `Enter`) {
+        const active = document.activeElement;
+        if (active && active.tagName === `BUTTON` && active.id !== `btn-next`) {
+          return;
+        }
+        e.preventDefault();
+        nextQuestion();
+      }
+    }
+
+    async function initApp() {
+      renderReferenceTable();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.stats && typeof saved.stats.roundsCompleted === `number`) {
+            appState.stats = {
+              roundsCompleted: saved.stats.roundsCompleted || 0,
+              bestAccuracy: saved.stats.bestAccuracy || 0,
+              lastAccuracy: typeof saved.stats.lastAccuracy === `number` ? saved.stats.lastAccuracy : null
+            };
+          }
+        } catch (err) {
+          // Ignore state restore error outside sandbox
+        }
+      }
+
+      renderSavedStats();
+      document.addEventListener(`keydown`, handleKeydown);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
